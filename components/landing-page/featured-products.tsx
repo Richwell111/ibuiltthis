@@ -1,11 +1,13 @@
+"use cache";
 import SectionHeader from "@/components/common/section-header";
 import { ArrowUpRightIcon, StarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-// import ProductCard from "@/components/products/product-card";
-// import { getFeaturedProducts } from "@/lib/products/product-select";
+import ProductCard from "@/components/products/product-card";
+import { getFeaturedProducts } from "@/lib/products/product-select";
 
 export default async function FeaturedProducts() {
+  const featuredProducts = await getFeaturedProducts();
   return (
     <section className="py-20 bg-muted/20">
       <div className="wrapper">
@@ -21,11 +23,11 @@ export default async function FeaturedProducts() {
             </Link>
           </Button>
         </div>
-        {/* <div className="grid-wrapper">
+        <div className="grid-wrapper">
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
-        </div> */}
+        </div>
       </div>
     </section>
   );
