@@ -4,6 +4,7 @@ import "./globals.css";
 import Footer from "@/components/common/footer";
 import Header from "@/components/common/header";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Suspense } from "react";
 const outfit = Outfit({ subsets: ["latin"] });
 
 
@@ -25,7 +26,9 @@ export default function RootLayout({
         <body className={` ${outfit.className} antialiased`}>
           <Header />
           {children}
-          <Footer />
+          <Suspense fallback={<footer className="py-12 border-t" />}>
+            <Footer />
+          </Suspense>
         </body>
       </html>
     </ClerkProvider>

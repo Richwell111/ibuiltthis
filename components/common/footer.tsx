@@ -1,5 +1,9 @@
-export default function Footer() {
-  // This gets the current year automatically (e.g., 2025)
+import { connection } from "next/server";
+
+export default async function Footer() {
+  // This tells Next.js to render this specifically when a user connects
+  await connection();
+
   const currentYear = new Date().getFullYear();
 
   return (
@@ -9,7 +13,6 @@ export default function Footer() {
           © {currentYear} iBuiltThis Inc. All rights reserved.
         </p>
 
-        {/* Optional: Add small links often found in footers */}
         <div className="flex gap-6 text-sm text-muted-foreground">
           <a href="#" className="hover:text-primary transition-colors">
             Privacy
