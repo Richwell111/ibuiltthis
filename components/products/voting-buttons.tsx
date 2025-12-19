@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useOptimistic, useTransition } from "react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 export default function VotingButtons({
   hasVoted,
@@ -26,17 +27,37 @@ export default function VotingButtons({
 
   const handleUpvote = async () => {
     startTransition(async () => {
-      setOptimisticVoteCount(1);
+      try {
+        setOptimisticVoteCount(1);
+        await upvoteProductAction(productId);
+        setOptimisticVoteCount(1);
       await upvoteProductAction(productId);
+        toast.success("Upvoted successfully 👍");
+      } catch{
+        toast.error("Failed to upvote");
+        
+      }
+      
+     
     });
   };
 
-  const handleDownvote = async () => {
-    startTransition(async () => {
-      setOptimisticVoteCount(-1);
-      await downvoteProductAction(productId);
-    });
-  };
+   const handleDownvote = () => {
+     startTransition(async () => {
+       try {
+         // Update UI instantly
+         setOptimisticVoteCount(-1);
+
+         // Call server action
+         await downvoteProductAction(productId);
+
+         // Show success toast
+         toast.success("Downvoted successfully 👎");
+       } catch  {
+         toast.error("Failed to downvote");
+       }
+     });
+   };
 
   return (
     <div

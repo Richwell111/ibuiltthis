@@ -5,6 +5,7 @@ import Footer from "@/components/common/footer";
 import Header from "@/components/common/header";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Suspense } from "react";
+import { Toaster } from "@/components/ui/sonner";
 const outfit = Outfit({ subsets: ["latin"] });
 
 
@@ -29,6 +30,7 @@ export default function RootLayout({
           <Suspense fallback={<footer className="py-12 border-t" />}>
             <Footer />
           </Suspense>
+          <Toaster />
         </body>
       </html>
     </ClerkProvider>
