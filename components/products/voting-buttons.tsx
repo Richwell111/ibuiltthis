@@ -25,22 +25,23 @@ export default function VotingButtons({
 
   const [isPending, startTransition] = useTransition();
 
-  const handleUpvote = async () => {
+  const handleUpvote = () => {
     startTransition(async () => {
       try {
+        // 1️⃣ Optimistically update UI
         setOptimisticVoteCount(1);
+
+        // 2️⃣ Update database
         await upvoteProductAction(productId);
-        setOptimisticVoteCount(1);
-      await upvoteProductAction(productId);
+
+        // 3️⃣ Success feedback
         toast.success("Upvoted successfully 👍");
-      } catch{
+      } catch {
         toast.error("Failed to upvote");
-        
       }
-      
-     
     });
   };
+
 
    const handleDownvote = () => {
      startTransition(async () => {
